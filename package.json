@@ -7,8 +7,11 @@
   ],
   "scripts": {
     "dev": "npm run dev -w @myntup/console",
+    "api": "cd backend && go run ./cmd/myntup api",
+    "migrate": "cd backend && go run ./cmd/myntup migrate",
     "build": "npm run build -w @myntup/console",
     "test": "npm run test --workspaces --if-present",
+    "test:backend": "cd backend && go test ./...",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

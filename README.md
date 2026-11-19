@@ -14,7 +14,7 @@ npm install
 npm run dev          # console at http://localhost:5173, with a sample store
 ```
 
-There is no backend yet. In development the console runs against a mock API
+Until the backend serves these pages, the console runs against a mock API
 inside the browser (`apps/console/src/mocks`), filled with six months of
 believable orders for a sample brand, "Loom House". The mock follows the same
 rules the Go backend will: plan features, role permissions, 404s for things
@@ -24,11 +24,30 @@ To show how the console adapts per customer, open the account menu (bottom
 left) and switch the sample store's **plan** (Starter / Growth / Pro) or your
 **role** (Owner, Manager, Packer, Accountant, Support).
 
+## Run the backend
+
+Needs Go 1.26 and Docker Desktop.
+
+```sh
+npm run db:up        # Postgres on 127.0.0.1:5433 (data kept between runs)
+npm run migrate      # apply database changes   (npm run migrate -- status)
+npm run api          # API at http://127.0.0.1:8080  (try /healthz, /readyz)
+npm run db:psql      # SQL prompt, as the database superuser
+npm run db:reset     # wipe local data and start fresh
+```
+
+The backend is one Go program (`backend/cmd/myntup`) with sub-commands.
+Every brand's data is isolated by Postgres row-level security: code reads
+brand data only through `db.InTenantTx`, and with no brand set a query sees
+nothing. `backend/internal/platform/db/*_test.go` proves it against a real
+database, and fails the build if a new table forgets the rules.
+
 ## Check your work
 
 ```sh
 npm run typecheck    # TypeScript, strict
-npm test             # unit tests (Vitest)
+npm test             # frontend tests (Vitest)
+npm run test:backend # backend tests (needs `npm run db:up`; skipped without it)
 npm run build        # production build of the console
 npm run format       # Prettier, sorts Tailwind classes too
 ```
@@ -43,7 +62,11 @@ apps/console          brand console (React 19, Vite, React Router, TanStack Quer
   src/mocks           in-browser fake API and sample data (dev only)
 packages/ui           design system: tokens (theme.css), components, charts, formatting
 packages/api-types    the API contract shared by frontend and backend
-docs                  architecture, design direction, research screenshots
+backend/cmd/myntup    the Go binary: `api`, `migrate`
+backend/internal      platform/ (db, http, config, tenancy) and, soon, one folder per module
+backend/migrations    every schema change, in order, embedded in the binary
+deploy                docker-compose for local Postgres, database roles
+docs                  architecture, design direction
 ```
 
 ## Rules that keep this codebase cheap to change

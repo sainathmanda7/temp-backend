@@ -64,7 +64,7 @@ myntup/
       module.go  Registration (routes, features, limits, event subscriptions, provisioning)
       api.go     The only package other modules may import (interface + DTOs + events)
       internal/  domain, service, store, http: private, enforced by the Go compiler
-    migrations/<module>/NNNN_*.sql
+    migrations/NNNNN_<module>_*.sql   one ordered sequence for all modules, embedded in the binary
   deploy/             docker-compose.yml, Caddyfile, backup scripts
   docs/
 ```
