@@ -1,0 +1,12 @@
+node_modules
+dist
+.env
+.env.*
+!.env.example
+.DS_Store
+coverage
+*.log
+*.tsbuildinfo
+
+# Research screenshots of other companies' sites: large and not ours to version. Kept locally.
+docs/design-research/
