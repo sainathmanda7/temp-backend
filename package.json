@@ -11,7 +11,11 @@
     "test": "npm run test --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "db:up": "docker compose -f deploy/docker-compose.yml up -d --wait",
+    "db:down": "docker compose -f deploy/docker-compose.yml down",
+    "db:reset": "docker compose -f deploy/docker-compose.yml down -v && docker compose -f deploy/docker-compose.yml up -d --wait",
+    "db:psql": "docker compose -f deploy/docker-compose.yml exec postgres psql -U postgres -d myntup"
   },
   "devDependencies": {
     "prettier": "^3.10.1",
