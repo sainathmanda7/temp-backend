@@ -1,0 +1,524 @@
+<title>Myntup Design Direction</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one calm white column; product UI does the talking; brown is ink, never decoration. */
+:root{
+  --paper:#FFFFFF;      /* page */
+  --linen:#F7F3EE;      /* alternate bands, app canvas */
+  --sand:#E7DED3;       /* hairlines, borders */
+  --ink:#2A1E16;        /* espresso: all primary text */
+  --muted:#6F6155;      /* secondary text */
+  --walnut:#6B4429;     /* primary actions, brand */
+  --walnut-ink:#FFFFFF; /* text on walnut */
+  --clay:#B5835A;       /* charts, highlights */
+  --clay-soft:#F1E4D7;  /* chart fill, selected rows */
+  --sage:#5A6B53;       /* calm second hue */
+  --ok:#336B42; --ok-bg:#E6F0E8;
+  --warn:#855711; --warn-bg:#F7ECD9;
+  --bad:#9C3732; --bad-bg:#F6E3E1;
+  --card:#FFFFFF;
+  --shadow:0 1px 2px rgba(42,30,22,.06),0 8px 24px rgba(42,30,22,.07);
+  --f-display:"Bricolage Grotesque","Hanken Grotesk",ui-sans-serif,system-ui,sans-serif;
+  --f-body:"Hanken Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --r-s:6px; --r-m:10px; --r-l:16px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#15100C;--linen:#1D1712;--sand:#352A21;--ink:#F2EAE1;--muted:#A8998B;
+  --walnut:#C99B73;--walnut-ink:#1B140F;--clay:#D2A276;--clay-soft:#3A2B1F;--sage:#9DB093;
+  --ok:#7DBB8E;--ok-bg:#1F2F23;--warn:#E0B062;--warn-bg:#352A17;--bad:#E08A84;--bad-bg:#3A1F1D;
+  --card:#211A14;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#15100C;--linen:#1D1712;--sand:#352A21;--ink:#F2EAE1;--muted:#A8998B;
+  --walnut:#C99B73;--walnut-ink:#1B140F;--clay:#D2A276;--clay-soft:#3A2B1F;--sage:#9DB093;
+  --ok:#7DBB8E;--ok-bg:#1F2F23;--warn:#E0B062;--warn-bg:#352A17;--bad:#E08A84;--bad-bg:#3A1F1D;
+  --card:#211A14;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.band{padding-block:72px}
+.band.alt{background:var(--linen)}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;color:var(--ink)}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:600;letter-spacing:-.02em;line-height:1.1}
+h3{font-size:19px;font-weight:600;letter-spacing:-.01em}
+p{margin:0}
+.lede{color:var(--muted);max-width:62ch;font-size:17px}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.sec-head{display:grid;gap:12px;margin-bottom:40px}
+.mono{font-family:var(--f-mono);font-size:12.5px}
+a{color:var(--walnut)}
+:focus-visible{outline:2px solid var(--walnut);outline-offset:2px}
+
+/* doc header */
+.doc-top{border-bottom:1px solid var(--sand)}
+.doc-top .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center;padding-block:14px;font-size:13px;color:var(--muted)}
+.logo{font-family:var(--f-display);font-weight:700;font-size:20px;color:var(--ink);letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.logo i{width:20px;height:20px;border-radius:6px 6px 6px 2px;background:var(--walnut);display:inline-block}
+
+/* ---------- hero preview ---------- */
+.frame-label{display:flex;gap:10px;align-items:center;margin-bottom:18px}
+.frame-label span{font-size:12px;color:var(--muted)}
+.browser{border:1px solid var(--sand);border-radius:var(--r-l);overflow:hidden;background:var(--paper);box-shadow:var(--shadow)}
+.browser-bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--sand);background:var(--linen)}
+.browser-bar b{width:9px;height:9px;border-radius:50%;background:var(--sand);display:block}
+.browser-bar .url{margin-left:10px;font-size:12px;color:var(--muted);background:var(--paper);border:1px solid var(--sand);border-radius:99px;padding:2px 12px}
+.site-nav{display:flex;align-items:center;gap:28px;padding:18px 32px;flex-wrap:wrap}
+.site-nav nav{display:flex;gap:22px;font-size:14px;color:var(--ink);flex-wrap:wrap}
+.site-nav .sp{flex:1}
+.btn{font-family:var(--f-body);font-weight:600;font-size:14px;border-radius:8px;padding:9px 18px;border:1px solid transparent;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none;line-height:1.2}
+.btn.primary{background:var(--walnut);color:var(--walnut-ink)}
+.btn.ghost{background:transparent;border-color:var(--sand);color:var(--ink)}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;padding:56px 32px 64px;align-items:center}
+.pill{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--sand);border-radius:99px;padding:5px 12px 5px 6px;font-size:13px;color:var(--ink)}
+.pill em{font-style:normal;background:var(--clay-soft);color:var(--walnut);border-radius:99px;padding:1px 8px;font-weight:600;font-size:12px}
+.hero h1{font-size:clamp(36px,5vw,60px);line-height:1.02;letter-spacing:-.035em;font-weight:600;margin:20px 0 18px}
+.hero h1 span{color:var(--walnut)}
+.hero .lede{font-size:18px}
+.hero .ctas{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+.proof{display:flex;gap:28px;margin-top:40px;flex-wrap:wrap}
+.proof div{display:grid}
+.proof strong{font-family:var(--f-display);font-size:24px;font-weight:600;letter-spacing:-.02em}
+.proof small{color:var(--muted);font-size:12.5px}
+
+.stage{position:relative;min-height:400px}
+.ui{background:var(--card);border:1px solid var(--sand);border-radius:var(--r-m);box-shadow:var(--shadow)}
+.ui-sales{position:absolute;left:0;top:10px;width:78%;padding:18px}
+.ui-orders{position:absolute;right:0;bottom:0;width:62%;padding:14px 16px}
+.ui-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.ui-head small{color:var(--muted);font-size:12px}
+.big{font-family:var(--f-display);font-size:30px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.delta{font-size:12px;font-weight:600;color:var(--ok);background:var(--ok-bg);border-radius:99px;padding:2px 8px}
+.chart{display:block;width:100%;height:auto;margin-top:8px}
+.ticker{height:132px;overflow:hidden;position:relative;margin-top:6px}
+.ticker ul{list-style:none;margin:0;padding:0;animation:tick 14s steps(1) infinite}
+.ticker li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;height:44px;border-top:1px solid var(--sand);font-size:13px}
+.ticker li:first-child{border-top:0}
+.ava{width:26px;height:26px;border-radius:8px;background:var(--clay-soft);color:var(--walnut);display:grid;place-items:center;font-weight:700;font-size:11px}
+.ticker .amt{font-variant-numeric:tabular-nums;font-weight:600}
+.ticker .city{color:var(--muted);font-size:12px;display:block;line-height:1.2}
+@keyframes tick{0%,14%{transform:translateY(0)}15%,29%{transform:translateY(-44px)}30%,44%{transform:translateY(-88px)}45%,59%{transform:translateY(-132px)}60%,74%{transform:translateY(-176px)}75%,100%{transform:translateY(0)}}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--ok);display:block;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.sample{font-size:11px;color:var(--muted);letter-spacing:.04em}
+
+/* ---------- findings ---------- */
+.findings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--sand);border:1px solid var(--sand);border-radius:var(--r-l);overflow:hidden}
+.finding{background:var(--paper);padding:26px 24px;display:grid;gap:10px;align-content:start}
+.band.alt .finding{background:var(--card)}
+.finding p{color:var(--muted);font-size:15px}
+.finding .src{font-size:12px;color:var(--walnut);font-weight:600}
+
+/* ---------- palette ---------- */
+.swatches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.sw{border:1px solid var(--sand);border-radius:var(--r-m);overflow:hidden;background:var(--card)}
+.sw .swc{height:92px;border-bottom:1px solid var(--sand)}
+.sw div.meta{padding:12px 14px;display:grid;gap:2px}
+.sw b{font-size:14px}
+.sw span{font-size:12.5px;color:var(--muted)}
+.ratio{margin-top:22px;display:flex;height:14px;border-radius:99px;overflow:hidden;border:1px solid var(--sand)}
+.ratio i{display:block}
+.ratio-key{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;font-size:12.5px;color:var(--muted)}
+
+/* ---------- type ---------- */
+.type-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:20px}
+.spec{border:1px solid var(--sand);border-radius:var(--r-l);padding:28px;background:var(--card);display:grid;gap:14px;align-content:start;min-width:0}
+.spec .t-xl{font-family:var(--f-display);font-size:clamp(40px,6vw,72px);line-height:1;letter-spacing:-.04em;font-weight:600}
+.spec .t-l{font-family:var(--f-display);font-size:28px;letter-spacing:-.02em;font-weight:500;line-height:1.15}
+.spec .tag{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted);border-top:1px solid var(--sand);padding-top:12px;flex-wrap:wrap}
+.scale{display:grid;gap:10px}
+.scale div{display:grid;grid-template-columns:56px 1fr;align-items:baseline;gap:12px;border-bottom:1px dashed var(--sand);padding-bottom:10px}
+.scale code{font-family:var(--f-mono);font-size:11.5px;color:var(--muted)}
+
+/* ---------- admin preview ---------- */
+.app{display:grid;grid-template-columns:220px 1fr;border:1px solid var(--sand);border-radius:var(--r-l);overflow:hidden;background:var(--linen);box-shadow:var(--shadow)}
+.side{background:var(--paper);border-right:1px solid var(--sand);padding:18px 12px;display:grid;gap:4px;align-content:start;font-size:14px}
+.store{display:flex;gap:10px;align-items:center;padding:6px 8px 16px;border-bottom:1px solid var(--sand);margin-bottom:10px}
+.store .ava{width:30px;height:30px}
+.store small{display:block;color:var(--muted);font-size:12px;line-height:1.2}
+.nav-i{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;border-radius:var(--r-s);color:var(--ink)}
+.nav-i.on{background:var(--clay-soft);color:var(--walnut);font-weight:600}
+.nav-i em{font-style:normal;font-size:11px;color:var(--muted)}
+.nav-i.locked{color:var(--muted)}
+.nav-i .plan{font-size:10.5px;border:1px solid var(--sand);border-radius:99px;padding:0 7px;color:var(--muted)}
+.side .grp{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:14px 10px 4px}
+.main{padding:24px;display:grid;gap:18px;min-width:0}
+.main-top{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+.main-top h3{font-size:22px}
+.main-top p{color:var(--muted);font-size:14px}
+.seg{display:flex;border:1px solid var(--sand);border-radius:99px;background:var(--paper);padding:3px;font-size:13px}
+.seg span{padding:4px 12px;border-radius:99px;color:var(--muted)}
+.seg span.on{background:var(--ink);color:var(--paper)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi{padding:16px;display:grid;gap:6px}
+.kpi small{color:var(--muted);font-size:12.5px}
+.kpi strong{font-family:var(--f-display);font-size:24px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi .d{font-size:12px;font-weight:600}
+.up{color:var(--ok)} .down{color:var(--bad)}
+.two{display:grid;grid-template-columns:1.6fr 1fr;gap:12px}
+.panel{padding:18px;min-width:0}
+.todo{list-style:none;margin:10px 0 0;padding:0;display:grid}
+.todo li{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--sand);font-size:14px}
+.todo li:first-child{border-top:0}
+.chip{font-size:11.5px;font-weight:600;border-radius:99px;padding:2px 9px;white-space:nowrap}
+.chip.warn{background:var(--warn-bg);color:var(--warn)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)}
+.chip.ok{background:var(--ok-bg);color:var(--ok)}
+.todo .go{font-size:13px;color:var(--walnut);font-weight:600}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:10px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.ai-ask{display:flex;gap:10px;align-items:center;background:var(--paper);border:1px solid var(--sand);border-radius:var(--r-m);padding:10px 12px;font-size:14px;color:var(--muted)}
+.ai-ask b{color:var(--ink);font-weight:500}
+.ai-ask .k{margin-left:auto;font-family:var(--f-mono);font-size:11px;border:1px solid var(--sand);border-radius:5px;padding:1px 6px}
+.caption{margin-top:14px;font-size:13px;color:var(--muted);max-width:75ch}
+
+/* ---------- storefront themes ---------- */
+.fronts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.front{border:1px solid var(--sand);border-radius:var(--r-l);overflow:hidden;background:var(--t-bg);color:var(--t-ink);font-family:var(--t-font)}
+.front header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--t-line);font-size:13px}
+.front header b{font-family:var(--t-display);font-size:18px;letter-spacing:var(--t-track);font-weight:var(--t-w)}
+.front .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:18px}
+.prod{display:grid;gap:8px}
+.prod .img{aspect-ratio:4/5;border-radius:var(--t-radius);max-width:100%}
+.prod .n{font-size:14px}
+.prod .p{font-size:13px;font-variant-numeric:tabular-nums}
+.prod .p s{opacity:.55;margin-left:6px}
+.prod button{font-family:inherit;font-size:13px;border-radius:var(--t-radius);background:var(--t-btn);color:var(--t-btn-ink);border:0;padding:9px;cursor:pointer;font-weight:600}
+.front footer{padding:12px 18px;border-top:1px solid var(--t-line);font-family:var(--f-mono);font-size:11.5px;opacity:.75}
+/* tenant themes: fixed brand colours on purpose, they belong to the merchant */
+.t-loom{--t-bg:#FBF8F4;--t-ink:#33261C;--t-line:#E8DFD4;--t-btn:#5C3A24;--t-btn-ink:#FFF;--t-radius:2px;--t-font:var(--f-body);--t-display:"Bricolage Grotesque",serif;--t-track:.18em;--t-w:500}
+.t-loom .i1{background:linear-gradient(160deg,#C9A27E,#8C5E3C)} .t-loom .i2{background:linear-gradient(160deg,#E2D2BF,#B49477)}
+.t-zest{--t-bg:#FFFFFF;--t-ink:#14261F;--t-line:#E3ECE7;--t-btn:#1F5C46;--t-btn-ink:#FFF;--t-radius:14px;--t-font:var(--f-body);--t-display:"Hanken Grotesk",sans-serif;--t-track:-.02em;--t-w:700}
+.t-zest .i1{background:linear-gradient(160deg,#BFD8C9,#5E9479)} .t-zest .i2{background:linear-gradient(160deg,#F2E3B8,#D1A955)}
+
+/* ---------- rules ---------- */
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.rule-col{border:1px solid var(--sand);border-radius:var(--r-l);padding:24px;background:var(--card)}
+.rule-col h3{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.rule-col ul{margin:0;padding-left:18px;display:grid;gap:9px;font-size:15px}
+.rule-col li::marker{color:var(--clay)}
+
+/* ---------- build steps ---------- */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;counter-reset:s}
+.step{border-top:2px solid var(--walnut);padding-top:14px;display:grid;gap:6px;align-content:start}
+.step::before{counter-increment:s;content:"Step " counter(s);font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.04em}
+.step p{font-size:14px;color:var(--muted)}
+
+footer.doc{border-top:1px solid var(--sand);padding-block:28px;font-size:13px;color:var(--muted)}
+
+@media (max-width:960px){
+  .hero{grid-template-columns:1fr;padding:40px 22px}
+  .stage{min-height:auto;display:grid;gap:14px}
+  .ui-sales,.ui-orders{position:static;width:100%}
+  .findings{grid-template-columns:1fr 1fr}
+  .swatches{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .type-grid,.two,.fronts,.rules{grid-template-columns:1fr}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:1fr 1fr}
+  .app{grid-template-columns:1fr}
+  .side{display:none}
+  .site-nav nav{display:none}
+}
+@media (max-width:560px){
+  .findings,.steps{grid-template-columns:1fr}
+  .band{padding-block:52px}
+  .site-nav{padding:14px 18px}
+  .main{padding:16px}
+}
+@media (prefers-reduced-motion:reduce){.ticker ul,.live i{animation:none}}
+</style>
+
+<div class="doc-top"><div class="wrap">
+  <div class="logo"><i></i>myntup</div>
+  <div>Design direction v0.1 · 19 Nov 2026 · for review before we write UI code</div>
+</div></div>
+
+<!-- 1. Hero preview -->
+<section class="band">
+  <div class="wrap">
+    <div class="frame-label"><span class="eyebrow">Preview</span><span>How myntup.com could open. Product UI up front, warm and quiet around it.</span></div>
+    <div class="browser">
+      <div class="browser-bar"><b></b><b></b><b></b><span class="url">myntup.com</span></div>
+      <div class="site-nav">
+        <div class="logo"><i></i>myntup</div>
+        <nav><span>Platform</span><span>Insights</span><span>AI</span><span>Developers</span><span>Pricing</span></nav>
+        <span class="sp"></span>
+        <a class="btn ghost" href="#direction">Sign in</a>
+        <a class="btn primary" href="#direction">Book a demo</a>
+      </div>
+      <div class="hero">
+        <div>
+          <span class="pill"><em>New</em> Ask your store questions in plain English</span>
+          <h1>Everything behind your brand’s website, <span>run for you.</span></h1>
+          <p class="lede">Your website and app stay yours, designed for your brand. Myntup runs what sits behind them: orders, payments, stock, customers and AI answers, in one calm console. No engineers needed on your side.</p>
+          <div class="ctas"><a class="btn primary" href="#direction">Book a demo →</a><a class="btn ghost" href="#admin">See the dashboard</a></div>
+          <div class="proof">
+            <div><strong>UPI · Cards · COD</strong><small>payments built in</small></div>
+            <div><strong>GST</strong><small>ready invoices</small></div>
+            <div><strong>1 API</strong><small>for your website and app</small></div>
+          </div>
+        </div>
+        <div class="stage" aria-label="Sample product interface">
+          <div class="ui ui-sales">
+            <div class="ui-head"><small>Net sales · last 7 days</small><span class="sample">SAMPLE DATA</span></div>
+            <div style="display:flex;gap:10px;align-items:center;margin-top:4px"><span class="big">₹4,82,350</span><span class="delta">▲ 12.4%</span></div>
+            <svg class="chart" viewBox="0 0 320 120" role="img" aria-label="Sales rising across seven days">
+              <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--clay)" stop-opacity=".35"/><stop offset="1" stop-color="var(--clay)" stop-opacity="0"/></linearGradient></defs>
+              <g stroke="var(--sand)" stroke-width="1"><line x1="0" y1="20" x2="320" y2="20"/><line x1="0" y1="55" x2="320" y2="55"/><line x1="0" y1="90" x2="320" y2="90"/></g>
+              <path d="M0,78 L53,70 L107,74 L160,58 L213,52 L267,40 L320,26 L320,100 L0,100 Z" fill="url(#g1)"/>
+              <polyline points="0,78 53,70 107,74 160,58 213,52 267,40 320,26" fill="none" stroke="var(--walnut)" stroke-width="2.2" stroke-linejoin="round"/>
+              <polyline points="0,86 53,84 107,80 160,78 213,74 267,70 320,66" fill="none" stroke="var(--sage)" stroke-width="1.5" stroke-dasharray="4 4"/>
+              <circle cx="320" cy="26" r="4" fill="var(--walnut)"/>
+              <g fill="var(--muted)" font-size="10" font-family="Hanken Grotesk, sans-serif"><text x="0" y="116">Thu</text><text x="147" y="116">Sun</text><text x="296" y="116">Wed</text></g>
+            </svg>
+            <div class="legend"><span><i style="background:var(--walnut)"></i>This week</span><span><i style="background:var(--sage)"></i>Last week</span></div>
+          </div>
+          <div class="ui ui-orders">
+            <div class="ui-head"><strong style="font-size:14px">New orders</strong><span class="live"><i></i>Live</span></div>
+            <div class="ticker"><ul>
+              <li><span class="ava">AK</span><span>Linen kurta set<span class="city">Jaipur · UPI</span></span><span class="amt">₹2,490</span></li>
+              <li><span class="ava">RM</span><span>Hand-block tote<span class="city">Pune · COD</span></span><span class="amt">₹890</span></li>
+              <li><span class="ava">SN</span><span>Cotton saree<span class="city">Kochi · Card</span></span><span class="amt">₹5,200</span></li>
+              <li><span class="ava">VJ</span><span>Kalamkari stole<span class="city">Indore · UPI</span></span><span class="amt">₹1,350</span></li>
+              <li><span class="ava">PD</span><span>Indigo shirt<span class="city">Mysuru · UPI</span></span><span class="amt">₹1,890</span></li>
+              <li><span class="ava">AK</span><span>Linen kurta set<span class="city">Jaipur · UPI</span></span><span class="amt">₹2,490</span></li>
+              <li><span class="ava">RM</span><span>Hand-block tote<span class="city">Pune · COD</span></span><span class="amt">₹890</span></li>
+              <li><span class="ava">SN</span><span>Cotton saree<span class="city">Kochi · Card</span></span><span class="amt">₹5,200</span></li>
+            </ul></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Findings -->
+<section class="band alt" id="direction">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">What the research showed</span>
+      <h2>Thirteen sites, six patterns worth keeping</h2>
+      <p class="lede">I captured Fynd, Shopify, Medusa, commercetools, Saleor, Swell, Mercury, Attio, Linear, Cal.com, Anthropic, Good Earth and Kinfolk. The best ones share these habits.</p>
+    </div>
+    <div class="findings">
+      <div class="finding"><h3>Show the real product</h3><p>Medusa, Saleor, Swell, Attio and Linear put a working screen in the first view. Decision-makers trust a believable dashboard more than an illustration.</p><span class="src">Medusa · Saleor · Swell</span></div>
+      <div class="finding"><h3>Proof right after the hero</h3><p>Fynd follows its headline with four numbers and a logo strip. Saleor shows live API counters. Until we have real figures, we show capabilities instead of invented stats.</p><span class="src">Fynd · Saleor</span></div>
+      <div class="finding"><h3>One accent, lots of neutral</h3><p>Every strong light-theme site uses a single brand colour on near-white. Colour marks actions and data, so it carries meaning when it appears.</p><span class="src">Fynd · Attio · Medusa</span></div>
+      <div class="finding"><h3>Type does the heavy lifting</h3><p>Large, tightly spaced headlines with small muted body copy. Fynd and Attio look premium with almost no decoration.</p><span class="src">Fynd · Attio · Cal.com</span></div>
+      <div class="finding"><h3>Dashboards lead with tasks</h3><p>Swell’s admin opens with “8 orders to fulfil, 16 low on inventory”. Owners want to know what needs them today, then the trend.</p><span class="src">Swell · Medusa</span></div>
+      <div class="finding"><h3>Calm can still feel alive</h3><p>Mercury feels peaceful through soft imagery and slow motion, not bright colour. Life comes from moving data: a live order feed, a rising chart.</p><span class="src">Mercury · Saleor</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Palette -->
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Colour</span>
+      <h2>White paper, espresso ink, walnut for action</h2>
+      <p class="lede">White stays dominant so the product looks clean and serious. Brown replaces black as the text colour, which makes everything feel warmer without looking themed. Walnut is the only “loud” colour and it means “you can click this”.</p>
+    </div>
+    <div class="swatches">
+      <div class="sw"><div class="swc" style="background:#FFFFFF"></div><div class="meta"><b>Paper</b><span>Page background · #FFFFFF</span></div></div>
+      <div class="sw"><div class="swc" style="background:#F7F3EE"></div><div class="meta"><b>Linen</b><span>Bands, app canvas · #F7F3EE</span></div></div>
+      <div class="sw"><div class="swc" style="background:#E7DED3"></div><div class="meta"><b>Sand</b><span>Borders, dividers · #E7DED3</span></div></div>
+      <div class="sw"><div class="swc" style="background:#2A1E16"></div><div class="meta"><b>Espresso</b><span>All main text · #2A1E16</span></div></div>
+      <div class="sw"><div class="swc" style="background:#6B4429"></div><div class="meta"><b>Walnut</b><span>Buttons, links, brand · #6B4429</span></div></div>
+      <div class="sw"><div class="swc" style="background:#B5835A"></div><div class="meta"><b>Clay</b><span>Charts, highlights · #B5835A</span></div></div>
+      <div class="sw"><div class="swc" style="background:#6E7F66"></div><div class="meta"><b>Sage</b><span>Second chart hue · #6E7F66</span></div></div>
+      <div class="sw"><div class="swc" style="background:#77695D"></div><div class="meta"><b>Bark</b><span>Secondary text · #77695D</span></div></div>
+    </div>
+    <div class="ratio" aria-hidden="true"><i style="flex:62;background:#FFFFFF"></i><i style="flex:18;background:#F7F3EE"></i><i style="flex:10;background:#2A1E16"></i><i style="flex:6;background:#6B4429"></i><i style="flex:4;background:#B5835A"></i></div>
+    <div class="ratio-key"><span>Rough share of a screen:</span><span>Paper 60%</span><span>Linen 20%</span><span>Espresso text 10%</span><span>Walnut 6%</span><span>Clay 4%</span></div>
+    <p class="caption">Swatches always show the light palette, which is the main look. Green, amber and red appear only for order status and alerts, never as decoration. A dark mode exists (switch your system theme to see it) using the same roles with roasted-coffee backgrounds.</p>
+  </div>
+</section>
+
+<!-- 4. Type -->
+<section class="band alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Typography</span>
+      <h2>A headline face with character, a quiet face for everything else</h2>
+    </div>
+    <div class="type-grid">
+      <div class="spec">
+        <div class="t-xl">Sold out by noon.</div>
+        <div class="t-l">Restock suggestions for 14 products are ready.</div>
+        <div class="tag"><span>Bricolage Grotesque · headlines, numbers</span><span>Slightly expressive, not quirky</span></div>
+      </div>
+      <div class="spec">
+        <div class="scale">
+          <div><code>56</code><span style="font-family:var(--f-display);font-size:30px;letter-spacing:-.03em;font-weight:600">Page hero</span></div>
+          <div><code>32</code><span style="font-family:var(--f-display);font-size:24px;font-weight:600;letter-spacing:-.02em">Section title</span></div>
+          <div><code>18</code><span style="font-size:18px;font-weight:600">Card title</span></div>
+          <div><code>15</code><span style="font-size:15px">Body text in Hanken Grotesk. Easy to read at small sizes in tables.</span></div>
+          <div><code>12</code><span class="mono">ORD-24-118302 · SKU LNK-0042-M</span></div>
+        </div>
+        <div class="tag"><span>Hanken Grotesk · body, UI</span><span>JetBrains Mono · order IDs, SKUs</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Admin preview -->
+<section class="band" id="admin">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Brand console</span>
+      <h2>What a brand owner sees at 9 a.m.</h2>
+      <p class="lede">Tasks first, numbers second, trends third. Features outside the brand’s plan stay visible but locked, which is how we sell upgrades without hiding the product. Features a person’s role doesn’t allow are hidden.</p>
+    </div>
+    <div class="app">
+      <aside class="side">
+        <div class="store"><span class="ava">LH</span><div><b style="font-size:14px">Loom House</b><small>Store is live</small></div></div>
+        <span class="nav-i on">Home</span>
+        <span class="nav-i">Orders <em>23</em></span>
+        <span class="nav-i">Products</span>
+        <span class="nav-i">Inventory</span>
+        <span class="nav-i">Customers</span>
+        <span class="grp">Insights</span>
+        <span class="nav-i">Reports</span>
+        <span class="nav-i locked">Ask myntup <span class="plan">Growth</span></span>
+        <span class="nav-i locked">Marketplaces <span class="plan">Pro</span></span>
+        <span class="grp">Settings</span>
+        <span class="nav-i">Developers</span>
+        <span class="nav-i">Plan &amp; billing</span>
+      </aside>
+      <div class="main">
+        <div class="main-top">
+          <div><h3>Good morning, Ananya</h3><p>Wednesday, 19 November · Here’s what needs you today.</p></div>
+          <div class="seg"><span>Today</span><span class="on">7 days</span><span>30 days</span></div>
+        </div>
+        <div class="kpis">
+          <div class="ui kpi"><small>Net sales</small><strong>₹4,82,350</strong><span class="d up">▲ 12.4% vs last week</span></div>
+          <div class="ui kpi"><small>Orders</small><strong>214</strong><span class="d up">▲ 8.1%</span></div>
+          <div class="ui kpi"><small>Avg. order value</small><strong>₹2,254</strong><span class="d up">▲ 3.9%</span></div>
+          <div class="ui kpi"><small>Return rate</small><strong>6.2%</strong><span class="d down">▲ 1.1 pts</span></div>
+        </div>
+        <div class="two">
+          <div class="ui panel">
+            <div class="ui-head"><strong style="font-size:15px">Sales by day</strong><span class="sample">SAMPLE DATA · ₹ THOUSANDS</span></div>
+            <svg class="chart" viewBox="0 0 420 170" role="img" aria-label="Bar chart of daily sales, highest on Wednesday at 92 thousand rupees">
+              <g stroke="var(--sand)"><line x1="34" y1="20" x2="420" y2="20"/><line x1="34" y1="60" x2="420" y2="60"/><line x1="34" y1="100" x2="420" y2="100"/><line x1="34" y1="140" x2="420" y2="140"/></g>
+              <g fill="var(--muted)" font-size="10" font-family="Hanken Grotesk, sans-serif" text-anchor="end"><text x="28" y="24">90</text><text x="28" y="64">60</text><text x="28" y="104">30</text><text x="28" y="144">0</text></g>
+              <!-- scale: 0 at y=140, 90 at y=20 → 1.333px per thousand -->
+              <g fill="var(--clay)">
+                <rect x="46" y="72" width="34" height="68" rx="3"/>   <!-- 51 -->
+                <rect x="100" y="80" width="34" height="60" rx="3"/>  <!-- 45 -->
+                <rect x="154" y="65" width="34" height="75" rx="3"/>  <!-- 56 -->
+                <rect x="208" y="52" width="34" height="88" rx="3"/>  <!-- 66 -->
+                <rect x="262" y="45" width="34" height="95" rx="3"/>  <!-- 71 -->
+                <rect x="316" y="40" width="34" height="100" rx="3"/> <!-- 75 -->
+              </g>
+              <rect x="370" y="17" width="34" height="123" rx="3" fill="var(--walnut)"/> <!-- 92 -->
+              <text x="387" y="12" fill="var(--ink)" font-size="10.5" font-weight="600" text-anchor="middle" font-family="Hanken Grotesk, sans-serif">₹92k</text>
+              <g fill="var(--muted)" font-size="10" font-family="Hanken Grotesk, sans-serif" text-anchor="middle"><text x="63" y="158">Thu</text><text x="117" y="158">Fri</text><text x="171" y="158">Sat</text><text x="225" y="158">Sun</text><text x="279" y="158">Mon</text><text x="333" y="158">Tue</text><text x="387" y="158">Wed</text></g>
+            </svg>
+          </div>
+          <div class="ui panel">
+            <strong style="font-size:15px">Needs your attention</strong>
+            <ul class="todo">
+              <li><span class="chip warn">23</span><span>Orders waiting to be packed</span><span class="go">Open</span></li>
+              <li><span class="chip bad">6</span><span>Products almost out of stock</span><span class="go">Restock</span></li>
+              <li><span class="chip warn">3</span><span>Return requests to review</span><span class="go">Review</span></li>
+              <li><span class="chip ok">₹38k</span><span>Payout arriving Friday</span><span class="go">View</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="ai-ask">✦ <span><b>Ask:</b> which kurtas sold best in Jaipur this month?</span><span class="k">⌘K</span></div>
+      </div>
+    </div>
+    <p class="caption">The sidebar is generated from the brand’s plan and the person’s role. “Ask myntup” and “Marketplaces” show a plan badge instead of disappearing; a packer never sees reports at all. The API enforces the same rules, so the screen can never promise more than the server allows.</p>
+  </div>
+</section>
+
+<!-- 6. Brand websites -->
+<section class="band alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Brand websites</span>
+      <h2>Our look stays in the console. Each brand’s site wears its own.</h2>
+      <p class="lede">Good Earth looks nothing like Fynd, and it shouldn’t. Each brand’s website or app is designed for that brand alone and talks to myntup through one Storefront API: catalogue, cart, checkout and shopper sign-in. Walnut and linen never leak onto a brand’s site.</p>
+    </div>
+    <div class="fronts">
+      <div class="front t-loom">
+        <header><b>LOOM HOUSE</b><span>Bag (2)</span></header>
+        <div class="grid">
+          <div class="prod"><div class="img i1"></div><span class="n">Handloom linen kurta</span><span class="p">₹2,490<s>₹3,100</s></span><button type="button">Add to bag</button></div>
+          <div class="prod"><div class="img i2"></div><span class="n">Undyed cotton stole</span><span class="p">₹1,150</span><button type="button">Add to bag</button></div>
+        </div>
+        <footer>loomhouse.example · custom build · myntup Storefront API</footer>
+      </div>
+      <div class="front t-zest">
+        <header><b>zest&amp;co</b><span>Cart (1)</span></header>
+        <div class="grid">
+          <div class="prod"><div class="img i1"></div><span class="n">Cold-pressed amla juice</span><span class="p">₹340</span><button type="button">Add to cart</button></div>
+          <div class="prod"><div class="img i2"></div><span class="n">Wild honey, 500 g</span><span class="p">₹520<s>₹600</s></span><button type="button">Add to cart</button></div>
+        </div>
+        <footer>zestandco.example · custom build · myntup Storefront API</footer>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Rules -->
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Guardrails</span>
+      <h2>What keeps it from looking AI-generated</h2>
+    </div>
+    <div class="rules">
+      <div class="rule-col">
+        <h3>We do</h3>
+        <ul>
+          <li>Show real screens with realistic Indian data: ₹, GST, UPI, COD, Indian cities and products.</li>
+          <li>Use one accent colour and let white space do the work.</li>
+          <li>Left-align most content. Centre only the occasional section title.</li>
+          <li>Write copy that says exactly what happens: “23 orders waiting to be packed”.</li>
+          <li>Animate data, not decoration: a live order feed, a number counting up once.</li>
+          <li>Use real photography of products and people, warm-toned and consistent.</li>
+          <li>Use one icon set at one stroke weight throughout.</li>
+        </ul>
+      </div>
+      <div class="rule-col">
+        <h3>We avoid</h3>
+        <ul>
+          <li>Neon, purple-to-blue gradients, glowing borders and glassmorphism.</li>
+          <li>Emoji as icons and icons inside coloured circles on every card.</li>
+          <li>The same rounded card with a drop shadow wrapped around every block.</li>
+          <li>Vague lines like “Unlock the power of commerce” or “Supercharge your growth”.</li>
+          <li>Made-up stats such as “10,000+ brands” before they are true.</li>
+          <li>Unstyled component libraries. Default shadcn/ui is what most AI-built apps look like.</li>
+          <li>Things that fade in on scroll and leave the page blank in a screenshot.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Build plan -->
+<section class="band alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">How we build it</span>
+      <h2>Design system first, pages second</h2>
+      <p class="lede">The reason products look inconsistent is that every screen picks its own colours and spacing. We decide once, in code, and every screen uses the same pieces.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>Tokens</h3><p>Colours, fonts, spacing, radius and shadows in one file, shared by every app.</p></div>
+      <div class="step"><h3>Components</h3><p>Radix primitives restyled to these tokens: button, input, table, chart, sidebar.</p></div>
+      <div class="step"><h3>Brand console</h3><p>Home, orders, stock, customers, reports, AI answers and developer keys, built only from those components. Done in v1.</p></div>
+      <div class="step"><h3>Super-admin</h3><p>Our own panel: which brand gets which features and limits, on the same pieces with a darker sidebar.</p></div>
+      <div class="step"><h3>Storefront API</h3><p>The Go backend that brand websites call, with keys, shopper sign-in and webhooks.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="doc"><div class="wrap">Myntup design direction v0.2. All figures and store names on this page are sample data for illustration. Reference screenshots are saved in docs/design-research/.</div></footer>
