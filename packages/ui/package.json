@@ -1,0 +1,28 @@
+{
+  "name": "@myntup/ui",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./theme.css": "./src/theme.css",
+    "./format": "./src/format.ts",
+    "./charts": "./src/charts/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "@myntup/api-types": "*",
+    "@phosphor-icons/react": "^2.1.0",
+    "radix-ui": "^1.8.0",
+    "react": "^19.0.0",
+    "react-router": "^7.0.0",
+    "recharts": "^3.0.0"
+  },
+  "dependencies": {
+    "tailwind-merge": "^3.7.0",
+    "clsx": "^2.1.1"
+  }
+}
