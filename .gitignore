@@ -10,3 +10,6 @@ coverage
 
 # Research screenshots of other companies' sites: large and not ours to version. Kept locally.
 docs/design-research/
+
+# Go build output
+backend/bin/
