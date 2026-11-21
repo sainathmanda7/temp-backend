@@ -71,7 +71,7 @@ myntup/
 
 **API contract.** `backend/api/openapi.yaml` describes every endpoint.
 - TypeScript types for both React apps are generated from it (`openapi-typescript`), so the frontend and backend cannot drift.
-- Until the backend exists, `apps/console/src/api/types.ts` is the hand-written draft of that contract and the in-browser mocks follow it.
+- Until the backend serves them, `packages/api-types` is the hand-written draft of that contract and the in-browser mocks follow it.
 
 ---
 

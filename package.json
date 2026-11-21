@@ -18,12 +18,17 @@
     "db:up": "docker compose -f deploy/docker-compose.yml up -d --wait",
     "db:down": "docker compose -f deploy/docker-compose.yml down",
     "db:reset": "docker compose -f deploy/docker-compose.yml down -v && docker compose -f deploy/docker-compose.yml up -d --wait",
-    "db:psql": "docker compose -f deploy/docker-compose.yml exec postgres psql -U postgres -d myntup"
+    "db:psql": "docker compose -f deploy/docker-compose.yml exec postgres psql -U postgres -d myntup",
+    "lint:backend": "cd backend && go vet ./... && test -z \"$(gofmt -l .)\" || (echo \"Go files need formatting: cd backend && gofmt -w .\" && exit 1)",
+    "check": "npm run format:check && npm run typecheck && npm test && npm run lint:backend && npm run test:backend && npm run build"
   },
   "devDependencies": {
     "prettier": "^3.10.1",
     "prettier-plugin-tailwindcss": "^0.6.14",
     "typescript": "^5.9.3",
     "vitest": "^4.1.12"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }
